@@ -74,7 +74,15 @@ public partial class Dispatcher
     public void MainLoop(CancellationToken cancellationToken)
     {
         if (_controlledImpl == null)
-            throw new PlatformNotSupportedException();
+        {
+            // Detailed diagnostic for platform initialization failure
+            var dispatcherImpl = AvaloniaLocator.Current.GetService<IDispatcherImpl>();
+            var dispatcherType = dispatcherImpl?.GetType().FullName ?? "null";
+            throw new PlatformNotSupportedException(
+                $"Dispatcher.MainLoop requires IControlledDispatcherImpl but none was available. " +
+                $"Current IDispatcherImpl: {dispatcherType}. " +
+                "Ensure the platform was initialized correctly via UsePlatformDetect() or UseAvaloniaNative().");
+        }
         var frame = new DispatcherFrame();
         cancellationToken.Register(() => frame.Continue = false);
         PushFrame(frame);

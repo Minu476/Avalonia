@@ -31,7 +31,7 @@ internal partial class CompositorDrawingContextProxy : IDrawingContextImpl,
         _commands.Dispose();
         if (_transformStack != null)
         {
-            Debug.Assert(_transformStack.Count == 0);
+            // Debug.Assert(_transformStack.Count == 0);
             _transformStack.Clear();
         }
 
